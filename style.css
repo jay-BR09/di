@@ -1,0 +1,446 @@
+:root{
+  --purple:#b026ff;
+  --pink:#ff4fd8;
+  --cyan:#00e1ff;
+  --glass:rgba(255,255,255,.06);
+  --border:rgba(255,255,255,.08);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body{
+  background:
+  radial-gradient(circle at top left,#441178 0%,transparent 35%),
+  radial-gradient(circle at bottom right,#003b5c 0%,transparent 35%),
+  linear-gradient(135deg,#05010d,#090014,#05010d);
+
+  background-attachment:fixed;
+
+  color:white;
+  overflow-x:hidden;
+  font-family:'Poppins',sans-serif;
+}
+
+body::before{
+  content:'';
+
+  position:fixed;
+  inset:0;
+
+  background:
+  linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.85)),
+  url('https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=2000&auto=format&fit=crop');
+
+  background-size:cover;
+  background-position:center;
+
+  opacity:.14;
+
+  z-index:-5;
+}
+
+.bg-grid{
+  position:fixed;
+  inset:0;
+
+  background-image:
+  linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+
+  background-size:40px 40px;
+
+  z-index:-4;
+}
+
+.blob{
+  position:fixed;
+  width:500px;
+  height:500px;
+  border-radius:50%;
+  filter:blur(120px);
+  opacity:.16;
+  z-index:-3;
+}
+
+.blob.one{
+  background:#b026ff;
+  top:-150px;
+  left:-150px;
+}
+
+.blob.two{
+  background:#00e0ff;
+  bottom:-150px;
+  right:-150px;
+}
+
+.cursor{
+  width:20px;
+  height:20px;
+
+  border:2px solid white;
+
+  border-radius:50%;
+
+  position:fixed;
+
+  pointer-events:none;
+
+  z-index:9999;
+
+  mix-blend-mode:difference;
+}
+
+.nav{
+  position:sticky;
+  top:0;
+
+  backdrop-filter:blur(16px);
+
+  background:rgba(5,5,15,.55);
+
+  border-bottom:1px solid rgba(255,255,255,.05);
+
+  z-index:999;
+}
+
+.nav strong{
+  font-family:'Orbitron',sans-serif;
+  font-size:1.4rem;
+
+  color:white;
+
+  text-shadow:
+  0 0 10px var(--purple),
+  0 0 20px var(--purple);
+}
+
+.nav a{
+  color:white !important;
+}
+
+.hero{
+  min-height:100vh;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  text-align:center;
+
+  position:relative;
+
+  overflow:hidden;
+}
+
+.hero-overlay{
+  position:absolute;
+  inset:0;
+
+  background:
+  linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.8)),
+  url('https://sdmntpraustraliaeast.oaiusercontent.com/files/00000000-94e4-71fa-a816-7d60cfe37ae9/raw?se=2026-05-13T18:29:31Z&sp=r&sv=2026-02-06&sr=b&scid=9da3a2e7-0341-4bab-b5d4-4a5255816d64&skoid=b7fc319f-b93c-4fac-ba5f-14fdc3f9209f&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-05-13T00:37:54Z&ske=2026-05-15T00:37:54Z&sks=b&skv=2026-02-06&sig=166fenTzdyCiVcmyRLfw0m/j9586GI6XUvYKwQ2JRUA%3D');
+
+  background-size:cover;
+  background-position:center;
+
+  z-index:-1;
+}
+
+.hero-content{
+  max-width:900px;
+}
+
+.tag{
+  display:inline-block;
+
+  padding:.6rem 1rem;
+
+  border-radius:999px;
+
+  background:rgba(255,255,255,.08);
+
+  border:1px solid rgba(255,255,255,.08);
+
+  margin-bottom:1.4rem;
+
+  font-size:.85rem;
+
+  letter-spacing:1px;
+}
+
+.hero h1{
+  font-size:clamp(4rem,10vw,8rem);
+
+  font-family:'Orbitron',sans-serif;
+
+  line-height:1;
+
+  margin-bottom:1rem;
+
+  text-shadow:
+  0 0 15px #b026ff,
+  0 0 30px #b026ff,
+  0 0 60px #ff4fd8;
+}
+
+.hero p{
+  max-width:700px;
+
+  margin:auto;
+
+  opacity:.85;
+
+  font-size:1.15rem;
+}
+
+.hero-buttons{
+  display:flex;
+
+  justify-content:center;
+
+  gap:1rem;
+
+  margin-top:2rem;
+
+  flex-wrap:wrap;
+}
+
+.btn-main{
+  background:
+  linear-gradient(135deg,#b026ff,#ff4fd8);
+
+  border:none;
+
+  border-radius:999px;
+
+  padding:1rem 1.6rem;
+
+  color:white;
+
+  font-weight:700;
+
+  transition:.35s ease;
+
+  box-shadow:
+  0 0 20px rgba(176,38,255,.35);
+}
+
+.btn-main:hover{
+  transform:translateY(-4px);
+
+  box-shadow:
+  0 0 40px rgba(176,38,255,.8);
+}
+
+.btn-outline{
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:999px;
+}
+
+.glass{
+  background:var(--glass);
+
+  border:1px solid var(--border);
+
+  backdrop-filter:blur(18px);
+
+  border-radius:28px;
+}
+
+.about-section{
+  padding:3rem;
+
+  margin:5rem 0;
+}
+
+.about-section h2{
+  margin-bottom:1rem;
+}
+
+.stats-grid{
+  display:grid;
+
+  grid-template-columns:
+  repeat(auto-fit,minmax(180px,1fr));
+
+  gap:1rem;
+
+  margin-top:3rem;
+}
+
+.stat-card{
+  padding:1.6rem;
+
+  text-align:center;
+}
+
+.stat-card h3{
+  color:#59f3ff;
+
+  font-size:2rem;
+}
+
+.section-title{
+  text-align:center;
+
+  margin-bottom:1rem;
+
+  font-family:'Orbitron',sans-serif;
+
+  font-size:3rem;
+}
+
+.section-sub{
+  text-align:center;
+
+  opacity:.7;
+
+  margin-bottom:3rem;
+}
+
+.gallery-grid{
+  display:grid;
+
+  grid-template-columns:
+  repeat(auto-fit,minmax(240px,1fr));
+
+  gap:1.5rem;
+}
+
+.edit-card{
+  position:relative;
+
+  height:320px;
+
+  overflow:hidden;
+
+  text-decoration:none;
+
+  transition:.45s ease;
+
+  border:1px solid rgba(255,255,255,.08);
+}
+
+.edit-card:hover{
+  transform:
+  translateY(-12px)
+  scale(1.03);
+
+  box-shadow:
+  0 0 25px rgba(176,38,255,.35),
+  0 0 50px rgba(0,255,255,.15);
+}
+
+.card-bg{
+  position:absolute;
+  inset:0;
+}
+
+.red{
+  background:
+  linear-gradient(135deg,#ff0000,#240000);
+}
+
+.purple{
+  background:
+  linear-gradient(135deg,#5b00ff,#17002d);
+}
+
+.cyan{
+  background:
+  linear-gradient(135deg,#00e1ff,#001b24);
+}
+
+.orange{
+  background:
+  linear-gradient(135deg,#ff8800,#2c1200);
+}
+
+.blue{
+  background:
+  linear-gradient(135deg,#00b7ff,#001d38);
+}
+
+.insta-icon{
+  position:absolute;
+
+  top:50%;
+  left:50%;
+
+  transform:
+  translate(-50%,-50%);
+}
+
+.insta-icon img{
+  width:90px;
+  height:90px;
+
+  filter:
+  drop-shadow(0 0 20px rgba(255,255,255,.4));
+}
+
+.overlay-content{
+  position:absolute;
+
+  bottom:0;
+
+  width:100%;
+
+  padding:1.2rem;
+
+  background:
+  linear-gradient(
+  transparent,
+  rgba(0,0,0,.92));
+}
+
+.overlay-content h3{
+  margin-bottom:.3rem;
+}
+
+.overlay-content p{
+  opacity:.8;
+  font-size:.92rem;
+}
+
+.quote-section{
+  margin-top:5rem;
+
+  padding:4rem 2rem;
+
+  text-align:center;
+}
+
+.quote-section h2{
+  max-width:800px;
+
+  margin:auto;
+
+  line-height:1.5;
+}
+
+.footer{
+  text-align:center;
+
+  padding:3rem 0;
+
+  opacity:.7;
+}
+
+@media(max-width:768px){
+
+  .hero h1{
+    font-size:4rem;
+  }
+
+  .section-title{
+    font-size:2rem;
+  }
+
+}
